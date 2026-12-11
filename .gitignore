@@ -1,8 +1,29 @@
-venv/
-__pycache__/
-*.pyc
 
-#log files
-*.log
-#Environment variables
-.env
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+im.md
+
+# ROS 2 / Colcon build artifacts (if built locally)
+build/
+install/
+log/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Scratch scripts & local notes
+one.py
+two.py

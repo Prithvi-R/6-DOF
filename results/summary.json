@@ -1,0 +1,40 @@
+{
+  "baseline": {
+    "total_cycles": 100,
+    "success_count": 69,
+    "success_rate_pct": 69.0,
+    "success_first_try": 69,
+    "success_after_recovery": 0,
+    "failed_after_retries": 31,
+    "cycle_time_mean_s": 3.583,
+    "cycle_time_median_s": 3.84,
+    "cycle_time_p95_s": 3.92,
+    "recovery_events": 0,
+    "recovery_time_mean_s": 0.0,
+    "failure_breakdown": {
+      "MISSED_GRASP": 19,
+      "NONE": 69,
+      "DROPPED_MID_TRANSIT": 7,
+      "IK_OR_TIMEOUT": 5
+    }
+  },
+  "recovery": {
+    "total_cycles": 100,
+    "success_count": 96,
+    "success_rate_pct": 96.0,
+    "success_first_try": 69,
+    "success_after_recovery": 27,
+    "failed_after_retries": 4,
+    "cycle_time_mean_s": 4.588,
+    "cycle_time_median_s": 3.88,
+    "cycle_time_p95_s": 7.361,
+    "recovery_events": 31,
+    "recovery_time_mean_s": 3.914,
+    "failure_breakdown": {
+      "MISSED_GRASP": 19,
+      "NONE": 69,
+      "DROPPED_MID_TRANSIT": 7,
+      "IK_OR_TIMEOUT": 5
+    }
+  }
+}

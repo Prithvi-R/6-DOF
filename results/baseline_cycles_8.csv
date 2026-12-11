@@ -1,0 +1,9 @@
+cycle_id,status,failure_type,recovery_attempts,recovery_duration_s,total_cycle_time_s,placed_verified,timestamp,notes
+1,FAILED_AFTER_RETRIES,MISSED_GRASP,0,0.72,3.62,False,2026-12-10T13:10:10.498+00:00,Jaw closed empty (gap=0.0071m < 0.0220m)
+2,SUCCESS_FIRST_TRY,NONE,0,0.0,3.8,True,2026-12-10T13:10:16.808+00:00,Nominal cycle
+3,FAILED_AFTER_RETRIES,DROPPED_MID_TRANSIT,0,0.72,3.12,False,2026-12-10T13:10:21.884+00:00,Object diverged from EE mid-transit (dist=0.0982m > 0.0850m)
+4,FAILED_AFTER_RETRIES,MISSED_GRASP,0,0.7,3.58,False,2026-12-10T13:10:28.137+00:00,Jaw closed empty (gap=0.0071m < 0.0220m)
+5,SUCCESS_FIRST_TRY,NONE,0,0.0,3.88,True,2026-12-10T13:10:34.394+00:00,Nominal cycle
+6,FAILED_AFTER_RETRIES,IK_OR_TIMEOUT,0,0.44,0.46,False,2026-12-10T13:10:35.087+00:00,"IK failed for [1.1, -0.52, 0.899] (pos_err=0.357m)"
+7,FAILED_AFTER_RETRIES,MISSED_GRASP,0,0.74,3.66,False,2026-12-10T13:10:41.113+00:00,Jaw closed empty (gap=0.0071m < 0.0220m)
+8,FAILED_AFTER_RETRIES,MISSED_GRASP,0,0.7,3.6,False,2026-12-10T13:10:46.893+00:00,Jaw closed empty (gap=0.0071m < 0.0220m)

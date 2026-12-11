@@ -1,0 +1,138 @@
+<mujoco model="ur5e_pick_place">
+  <compiler angle="radian" coordinate="local" autolimits="true"/>
+  <option integrator="implicitfast" timestep="0.002" gravity="0 0 -9.81" cone="elliptic" impratio="10"/>
+
+  <default>
+    <joint damping="2.0" armature="0.1"/>
+    <geom contype="1" conaffinity="1" condim="4" friction="1.0 0.02 0.005" solref="0.01 1" solimp="0.95 0.99 0.001"/>
+    <default class="arm_act">
+      <position kp="600" kv="60" forcerange="-150 150"/>
+    </default>
+    <default class="wrist_act">
+      <position kp="300" kv="30" forcerange="-50 50"/>
+    </default>
+    <default class="finger_geom">
+      <geom type="box" size="0.016 0.006 0.032" friction="1.4 0.05 0.01" rgba="0.2 0.2 0.25 1" condim="4"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture type="2d" name="grid_tex" builtin="checker" rgb1="0.88 0.90 0.92" rgb2="0.80 0.83 0.86" width="512" height="512"/>
+    <material name="floor_mat" texture="grid_tex" texrepeat="6 6" reflectance="0.1"/>
+    <material name="table_mat" rgba="0.72 0.60 0.46 1" roughness="0.6"/>
+    <material name="arm_mat" rgba="0.75 0.78 0.82 1" metallic="0.5" roughness="0.3"/>
+    <material name="joint_mat" rgba="0.18 0.22 0.28 1" metallic="0.4" roughness="0.4"/>
+    <material name="cube_mat" rgba="0.88 0.28 0.22 1" roughness="0.4"/>
+    <material name="pick_zone_mat" rgba="0.22 0.55 0.88 0.35"/>
+    <material name="place_zone_mat" rgba="0.22 0.78 0.38 0.35"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.4 0.0 2.2" dir="0 0 -1" diffuse="0.85 0.85 0.85" specular="0.3 0.3 0.3"/>
+    <light pos="-0.6 0.8 1.8" dir="0.4 -0.4 -1" diffuse="0.4 0.4 0.45"/>
+
+    <camera name="cam_overview" pos="1.35 -0.85 1.45" xyaxes="0.55 0.83 0.0 -0.35 0.23 0.91"/>
+    <camera name="cam_side" pos="0.45 -1.15 1.15" xyaxes="1 0 0 0 0.35 0.93"/>
+
+    <!-- Floor -->
+    <geom name="floor" type="plane" size="3 3 0.1" material="floor_mat" contype="1" conaffinity="1"/>
+
+    <!-- Robot Pedestal -->
+    <geom name="pedestal" type="cylinder" pos="0 0 0.375" size="0.11 0.375" material="joint_mat"/>
+
+    <!-- Work Table (top at z = 0.75) -->
+    <body name="table" pos="0.50 0.0 0.725">
+      <geom name="table_top" type="box" size="0.35 0.48 0.025" material="table_mat"/>
+      <geom name="table_leg1" type="cylinder" pos="-0.30 -0.42 -0.3625" size="0.025 0.3625" material="joint_mat"/>
+      <geom name="table_leg2" type="cylinder" pos="0.30 -0.42 -0.3625" size="0.025 0.3625" material="joint_mat"/>
+      <geom name="table_leg3" type="cylinder" pos="-0.30 0.42 -0.3625" size="0.025 0.3625" material="joint_mat"/>
+      <geom name="table_leg4" type="cylinder" pos="0.30 0.42 -0.3625" size="0.025 0.3625" material="joint_mat"/>
+    </body>
+
+    <!-- Visual Pick & Place Zone Markers -->
+    <geom name="pick_zone" type="cylinder" pos="0.45 -0.22 0.7505" size="0.08 0.001" material="pick_zone_mat" contype="0" conaffinity="0"/>
+    <geom name="place_zone" type="cylinder" pos="0.45 0.22 0.7505" size="0.08 0.001" material="place_zone_mat" contype="0" conaffinity="0"/>
+
+    <!-- 6-DOF UR5e-like Arm mounted at z=0.75 -->
+    <body name="base_link" pos="0 0 0.75">
+      <geom name="base_cyl" type="cylinder" pos="0 0 0.0445" size="0.075 0.0445" material="joint_mat" contype="0" conaffinity="0"/>
+
+      <body name="shoulder_link" pos="0 0 0.089">
+        <joint name="shoulder_pan" type="hinge" axis="0 0 1" range="-3.14159 3.14159"/>
+        <geom name="shoulder_geom" type="cylinder" pos="0 0 0" size="0.06 0.055" material="joint_mat"/>
+
+        <body name="upper_arm_link" pos="0 0.135 0">
+          <joint name="shoulder_lift" type="hinge" axis="0 1 0" range="-3.14159 3.14159"/>
+          <geom name="upper_arm_geom" type="capsule" fromto="0 0 0 0 0 0.425" size="0.045" material="arm_mat"/>
+
+          <body name="forearm_link" pos="0 -0.119 0.425">
+            <joint name="elbow" type="hinge" axis="0 1 0" range="-3.14159 3.14159"/>
+            <geom name="forearm_geom" type="capsule" fromto="0 0 0 0 0 0.392" size="0.038" material="arm_mat"/>
+
+            <body name="wrist_1_link" pos="0 0 0.392">
+              <joint name="wrist_1" type="hinge" axis="0 1 0" range="-3.14159 3.14159"/>
+              <geom name="wrist_1_geom" type="capsule" fromto="0 0 0 0 0.093 0" size="0.032" material="joint_mat"/>
+
+              <body name="wrist_2_link" pos="0 0.093 0">
+                <joint name="wrist_2" type="hinge" axis="0 0 1" range="-3.14159 3.14159"/>
+                <geom name="wrist_2_geom" type="capsule" fromto="0 0 0 0 0 0.095" size="0.032" material="arm_mat"/>
+
+                <body name="wrist_3_link" pos="0 0 0.095">
+                  <joint name="wrist_3" type="hinge" axis="0 1 0" range="-3.14159 3.14159"/>
+                  <geom name="wrist_3_geom" type="cylinder" pos="0 0 0.03" size="0.032 0.03" material="joint_mat"/>
+
+                  <!-- 2-Finger Parallel Gripper -->
+                  <body name="gripper_base" pos="0 0 0.06">
+                    <geom name="gripper_palm" type="box" pos="0 0 0.018" size="0.025 0.055 0.018" material="joint_mat"/>
+                    <site name="ee_site" pos="0 0 0.088" size="0.008" rgba="0.1 0.9 0.1 0.8"/>
+
+                    <body name="left_finger" pos="0 0.008 0.068">
+                      <joint name="left_finger_joint" type="slide" axis="0 1 0" range="0.0 0.045" damping="5.0" armature="0.01"/>
+                      <geom name="left_finger_geom" class="finger_geom" pos="0 0 0"/>
+                    </body>
+
+                    <body name="right_finger" pos="0 -0.008 0.068">
+                      <joint name="right_finger_joint" type="slide" axis="0 -1 0" range="0.0 0.045" damping="5.0" armature="0.01"/>
+                      <geom name="right_finger_geom" class="finger_geom" pos="0 0 0"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Target Cube (4.4 cm cube) -->
+    <body name="target_cube" pos="0.45 -0.22 0.772">
+      <freejoint name="cube_freejoint"/>
+      <geom name="cube_geom" type="box" size="0.022 0.022 0.022" mass="0.12" material="cube_mat" friction="1.2 0.03 0.01"/>
+    </body>
+  </worldbody>
+
+  <tendon>
+    <fixed name="gripper_split">
+      <joint joint="left_finger_joint" coef="0.5"/>
+      <joint joint="right_finger_joint" coef="0.5"/>
+    </fixed>
+  </tendon>
+
+  <equality>
+    <joint joint1="left_finger_joint" joint2="right_finger_joint" polycoef="0 1 0 0 0" solref="0.005 1"/>
+  </equality>
+
+  <actuator>
+    <position name="act_shoulder_pan" joint="shoulder_pan" class="arm_act"/>
+    <position name="act_shoulder_lift" joint="shoulder_lift" class="arm_act"/>
+    <position name="act_elbow" joint="elbow" class="arm_act"/>
+    <position name="act_wrist_1" joint="wrist_1" class="wrist_act"/>
+    <position name="act_wrist_2" joint="wrist_2" class="wrist_act"/>
+    <position name="act_wrist_3" joint="wrist_3" class="wrist_act"/>
+    <position name="act_gripper" tendon="gripper_split" kp="450" kv="25" ctrllimited="true" ctrlrange="0.0 0.045" forcerange="-80 80"/>
+  </actuator>
+
+  <sensor>
+    <touch name="left_finger_touch" site="ee_site"/>
+  </sensor>
+</mujoco>

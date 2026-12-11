@@ -1,0 +1,21 @@
+{
+  "recovery": {
+    "total_cycles": 10,
+    "success_count": 9,
+    "success_rate_pct": 90.0,
+    "success_first_try": 4,
+    "success_after_recovery": 5,
+    "failed_after_retries": 1,
+    "cycle_time_mean_s": 5.214,
+    "cycle_time_median_s": 5.04,
+    "cycle_time_p95_s": 7.362,
+    "recovery_events": 6,
+    "recovery_time_mean_s": 3.793,
+    "failure_breakdown": {
+      "MISSED_GRASP": 4,
+      "NONE": 4,
+      "DROPPED_MID_TRANSIT": 1,
+      "IK_OR_TIMEOUT": 1
+    }
+  }
+}
